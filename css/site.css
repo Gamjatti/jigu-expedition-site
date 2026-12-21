@@ -742,3 +742,10 @@ body.in-hero .cart-fab{opacity:0;pointer-events:none;transform:translateY(24px)}
   .hx-globe{margin:0 -4% -4%!important}
 }
 @media (prefers-reduced-motion:reduce){.hx-h1 .ln,.hx-h1 em::after{animation:none}}
+/* hero v8: English slogan */
+.hx .hx-h1.hx-en{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(64px,min(9.5vw,18vh),160px);line-height:.86;letter-spacing:-.005em}
+.hx-en .sr-ko{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hx-en em::after{left:0;right:.12em;bottom:-.04em;height:.06em}
+.hx-ko2{display:flex;align-items:center;gap:12px;margin-top:clamp(18px,2.6vh,28px);font-size:clamp(16px,1.35vw,20px);font-weight:700;color:rgba(255,255,255,.7);letter-spacing:-.02em;animation:hxUp .9s cubic-bezier(.2,.8,.2,1) .2s both}
+.hx-ko2 i{width:34px;height:2px;background:var(--g)}
+@media (max-width:820px){.hx .hx-h1.hx-en{font-size:clamp(52px,15.5vw,90px)}.hx-ko2{font-size:15px}}
