@@ -5,6 +5,38 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* 0. 히어로: 시계 + 회전 키워드 */
+  const clock = document.getElementById('hxClock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
+    const tickC = () => { clock.textContent = fmt.format(new Date()); };
+    tickC(); setInterval(tickC, 15000);
+  }
+  const rot = document.getElementById('hxRot');
+  if (rot && !reduce) {
+    const words = ['BRANDS', 'PACKAGES', 'STORES', 'CONTENT', 'LAUNCHES'];
+    const G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#✱%';
+    let wi = 0;
+    const swap = () => {
+      wi = (wi + 1) % words.length; const to = words[wi], from = rot.textContent;
+      const len = Math.max(to.length, from.length); let f = 0; const T = 14;
+      const step = () => {
+        f++;
+        let s = '';
+        for (let i = 0; i < len; i++) {
+          if (i < (f / T) * len) s += to[i] || '';
+          else s += G[(Math.random() * G.length) | 0];
+        }
+        rot.textContent = s;
+        if (f < T) requestAnimationFrame(step); else rot.textContent = to;
+      };
+      step();
+    };
+    setInterval(() => { if (!document.hidden) swap(); }, 2600);
+  }
+  const hxEl = document.querySelector('.hx');
+  if (hxEl) new IntersectionObserver(([e]) => document.body.classList.toggle('in-hero', e.intersectionRatio > .35), { threshold: [0, .35, .6, 1] }).observe(hxEl);
+
   /* 1. 스크롤 진행 바 */
   const bar = document.createElement('div'); bar.className = 'fx-progress'; document.body.append(bar);
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
@@ -142,6 +174,6 @@
   }
 
   /* 10. 히어로 '지구만큼' 흔들기 */
-  const em = document.querySelector('.hero h1 em');
+  const em = document.querySelector('.hx h1 em');
   if (em) em.addEventListener('mouseenter', () => { em.classList.remove('fx-wobble'); void em.offsetWidth; em.classList.add('fx-wobble'); });
 })();
