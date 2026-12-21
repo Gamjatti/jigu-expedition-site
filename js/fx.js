@@ -12,27 +12,20 @@
     const tickC = () => { clock.textContent = fmt.format(new Date()); };
     tickC(); setInterval(tickC, 15000);
   }
-  const rot = document.getElementById('hxRot');
-  if (rot && !reduce) {
-    const words = ['BRANDS', 'PACKAGES', 'STORES', 'CONTENT', 'LAUNCHES'];
-    const G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#✱%';
+  const rot = document.getElementById('hxRot'), ko = document.getElementById('hxKo');
+  if (rot) {
+    const words = [['BRANDS', '브랜드를'], ['PACKAGES', '패키지를'], ['STORES', '쇼핑몰을'], ['CONTENT', '콘텐츠를'], ['LAUNCHES', '신제품 출시를']];
+    rot.innerHTML = '<span>' + words[0][0] + '</span>';
     let wi = 0;
     const swap = () => {
-      wi = (wi + 1) % words.length; const to = words[wi], from = rot.textContent;
-      const len = Math.max(to.length, from.length); let f = 0; const T = 14;
-      const step = () => {
-        f++;
-        let s = '';
-        for (let i = 0; i < len; i++) {
-          if (i < (f / T) * len) s += to[i] || '';
-          else s += G[(Math.random() * G.length) | 0];
-        }
-        rot.textContent = s;
-        if (f < T) requestAnimationFrame(step); else rot.textContent = to;
-      };
-      step();
+      wi = (wi + 1) % words.length;
+      const old = rot.lastElementChild, n = document.createElement('span');
+      n.textContent = words[wi][0]; n.className = 'in'; rot.append(n);
+      requestAnimationFrame(() => requestAnimationFrame(() => { n.className = ''; old.className = 'out'; }));
+      setTimeout(() => old.remove(), 700);
+      if (ko) { ko.classList.add('sw'); setTimeout(() => { ko.textContent = words[wi][1]; ko.classList.remove('sw'); }, 250); }
     };
-    setInterval(() => { if (!document.hidden) swap(); }, 2600);
+    if (!reduce) setInterval(() => { if (!document.hidden) swap(); }, 2600);
   }
   const hxEl = document.querySelector('.hx');
   if (hxEl) new IntersectionObserver(([e]) => document.body.classList.toggle('in-hero', e.intersectionRatio > .35), { threshold: [0, .35, .6, 1] }).observe(hxEl);
@@ -73,7 +66,7 @@
     };
     tick();
   }
-  if (!reduce) {
+  if (false) {
     const heads = $$('.big-head .display, .dl .display, .contact .display');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); } }), { threshold: .5 });
     heads.forEach(h => { io.observe(h); if (fine) h.addEventListener('mouseenter', () => scramble(h)); });
